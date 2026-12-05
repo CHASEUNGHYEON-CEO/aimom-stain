@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Mom · 얼룩 도우미</title>
+  <meta name="description" content="옷에 뭐 묻었을 때, 문지르기 전에 먼저 열어 보세요. 얼룩 종류와 옷 소재만 고르면 지금 할 일과 하면 안 되는 것을 알려 드려요.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AI Mom">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="siteHeader">
+    <button type="button" class="icon-btn" id="backBtn" aria-label="뒤로" hidden></button>
+    <a class="brand" href="#/" aria-label="AI Mom 홈"><span id="brandLogo" aria-hidden="true"></span>AI Mom <small>얼룩 도우미</small></a>
+    <a class="icon-btn" id="navLog" data-nav="log" href="#/log" aria-label="내 기록"></a>
+    <a class="icon-btn" id="navAbout" data-nav="about" href="#/about" aria-label="앱 정보"></a>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot" id="siteFooter">
+    모든 사례는 일반 세탁 상식을 바탕으로 한 <b>전문가 검토 전 초안</b>입니다. 옷이 상할 것 같으면 멈추고 세탁소에 맡기세요.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  </script>
+</body>
+</html>
